@@ -57,7 +57,7 @@ window.MK = (() => {
       <div class="drop"><span>${esc(u.email)}</span><a href="#dashboard">Dashboard</a><a href="#history">History</a><a href="#dashboard/keys">API keys</a>${u.admin ? '<a href="#admin">Admin</a>' : ''}<button type="button" id="logout">Sign out</button></div></div>`;
     const menu = $('#menu'), b = menu.querySelector('button');
     b.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('open'); b.setAttribute('aria-expanded', menu.classList.contains('open')); });
-    $('#logout').addEventListener('click', async () => { await api('/api/auth/logout', { method: 'POST' }).catch(() => {}); S.user = null; renderWho(); location.hash = '#'; toast('Signed out'); });
+    $('#logout').addEventListener('click', async () => { await api('/api/auth/logout', { method: 'POST' }).catch(() => {}); S.user = null; await loadCatalog().catch(() => {}); renderWho(); location.hash = '#'; toast('Signed out'); });
   }
   document.addEventListener('click', () => $('#menu')?.classList.remove('open'));
   async function refreshUser() { try { S.user = (await api('/api/me')).user; } catch { S.user = null; } renderWho(); }
@@ -85,16 +85,18 @@ window.MK = (() => {
   window.addEventListener('hashchange', () => { go(); window.scrollTo(0, 0); });
   $('#topSearch').addEventListener('submit', e => { e.preventDefault(); MK.exploreQ = $('#topQ').value; location.hash = '#explore'; if (location.hash === '#explore') go(); });
 
+  // Signing in or out can change which models are visible, so this runs again then
+  async function loadCatalog() {
+    const c = await api('/api/catalog');
+    S.models = c.models; S.providers = c.providers; S.defaultSeconds = c.defaultSeconds; S.stripe = c.stripe;
+    S.byId = new Map(c.models.map(m => [m.id, m]));
+  }
   async function boot() {
-    try {
-      const c = await api('/api/catalog');
-      S.models = c.models; S.providers = c.providers; S.defaultSeconds = c.defaultSeconds; S.stripe = c.stripe;
-      S.byId = new Map(c.models.map(m => [m.id, m]));
-    } catch { view().innerHTML = '<div class="wrap band"><div class="empty">Could not reach the server.</div></div>'; return; }
+    try { await loadCatalog(); } catch { view().innerHTML = '<div class="wrap band"><div class="empty">Could not reach the server.</div></div>'; return; }
     renderFoot();
     await refreshUser();
     go();
   }
 
-  return { $, $$, esc, S, api, usd, unit, priceText, ago, art, card, toast, route, go, boot, refreshUser, renderWho, GROUPS, typesIn, family, line, view };
+  return { $, $$, esc, S, api, usd, unit, priceText, ago, art, card, toast, route, go, boot, loadCatalog, refreshUser, renderWho, GROUPS, typesIn, family, line, view };
 })();

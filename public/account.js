@@ -20,7 +20,7 @@
       const b = e.target.querySelector('button[type=submit]'); b.disabled = true;
       try {
         const { user } = await api(signup ? '/api/auth/signup' : '/api/auth/login', { method: 'POST', body: { email: $('#ae').value, password: $('#ap').value } });
-        S.user = user; MK.renderWho();
+        S.user = user; await MK.loadCatalog().catch(() => {}); MK.renderWho();
         toast(signup ? 'Account created' : 'Signed in');
         let next = '#dashboard'; try { next = sessionStorage.getItem('mk.next') || next; sessionStorage.removeItem('mk.next'); } catch {}
         location.hash = next;

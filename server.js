@@ -53,7 +53,7 @@ async function api(req, res, p) {
   const admin = () => { if (!need().admin) throw fail(403, 'Admins only'); return user; };
 
   // ---- public ----
-  if (p === '/api/catalog' && method === 'GET') return send(res, 200, { models: MODELS.map(publicModel), providers: Object.fromEntries(Object.entries(PROVIDERS).map(([k, v]) => [k, v.name])), defaultSeconds: { byteplus: 5, kling: 10, dashscope: 5, minimax: 6 }, stripe: stripe.enabled() });
+  if (p === '/api/catalog' && method === 'GET') return send(res, 200, { models: MODELS.filter(m => !m.adminOnly || user?.admin).map(publicModel), providers: Object.fromEntries(Object.entries(PROVIDERS).map(([k, v]) => [k, v.name])), defaultSeconds: { byteplus: 5, kling: 10, dashscope: 5, minimax: 6 }, stripe: stripe.enabled() });
   if (p === '/api/me' && method === 'GET') return send(res, 200, { user: acc.publicUser(user) });
 
   // ---- auth ----

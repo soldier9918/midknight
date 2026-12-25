@@ -66,7 +66,7 @@
     <div class="wrap mhead">
       <nav class="crumb" aria-label="Breadcrumb"><a href="#">Home</a> / <a href="#explore">Explore</a> / <a href="#explore/maker-${esc(m.provider)}">${esc(m.providerName)}</a> / <span>${esc(m.name)}</span></nav>
       <div class="mtitle"><div><h1>${esc(m.name)} <span class="muted">${esc(m.typeLabel)}</span></h1>
-        <div class="row" style="margin-top:12px"><button class="chip mono idc" type="button" id="copyId" title="Copy model ID">${esc(m.id)} ⧉</button><a class="chip" href="#explore/maker-${esc(m.provider)}">${esc(m.providerName)}</a><a class="chip" href="#explore/${esc(m.type)}">${esc(m.typeLabel)}</a>${m.online ? '<span class="chip ok">Ready</span>' : '<span class="chip off">Offline</span>'}</div></div>
+        <div class="row" style="margin-top:12px"><button class="chip mono idc" type="button" id="copyId" title="Copy model ID">${esc(m.id)} ⧉</button><a class="chip" href="#explore/maker-${esc(m.provider)}">${esc(m.providerName)}</a><a class="chip" href="#explore/${esc(m.type)}">${esc(m.typeLabel)}</a>${m.online ? '<span class="chip ok">Ready</span>' : '<span class="chip off">Offline</span>'}${m.adminOnly ? '<span class="chip">Only admins can see this</span>' : ''}</div></div>
         <a class="btn ghost sm" href="#docs">API docs</a></div>
       <div class="tabs" role="tablist"><button type="button" data-t="play" class="on">Playground</button><button type="button" data-t="api">API</button><button type="button" data-t="hist">History</button></div>
     </div>

@@ -1,13 +1,13 @@
 # Midknight
 
-An AI model platform: 61 video, image, speech and 3D models from 8 makers, with user accounts, a credit balance, per-run pricing, API keys and docs.
+An AI model platform: 61 public video, image, speech and 3D models from 8 makers, with user accounts, a credit balance, per-run pricing, API keys and docs.
 Every model is called **directly on its maker's own API**. There's no aggregator in between.
 
 | Maker | Models | Env var |
 |---|---|---|
 | ByteDance (BytePlus ModelArk) | Seedance 2.5 / 2.5 Flash / 2.0 / 2.0 Fast / 2.0 Mini / 1.0 Pro / 1.0 Pro Fast (image to video, text to video), Seedream 5.0 Pro / Lite (text to image, edit) | `ARK_API_KEY` |
 | Kling AI | Kling 4.0 / 4.0 Flash (image to video, text to video, reference to video), Kling 4.0 video edit, Kling 3.0 motion control | `KLING_API_KEY` |
-| Alibaba (Model Studio) | Wan 3.0 Prime (image to video), Wan 2.7 (image to video, text to video), Wan 2.6 / 2.6 Flash (image to video), Wan 2.6 Image (edit) | `DASHSCOPE_API_KEY` |
+| Alibaba (Model Studio) | Wan 3.0 Prime (image to video), Wan 3.0 (image to video, admin only for now), Wan 2.7 (image to video, text to video), Wan 2.6 / 2.6 Flash (image to video), Wan 2.6 Image (edit) | `DASHSCOPE_API_KEY` |
 | MiniMax | Hailuo 2.3 / 2.3 Fast / 02 (image to video, text to video), Speech 2.8 HD / Turbo | `MINIMAX_API_KEY` |
 | OpenAI | GPT Image 2, 2.6 Flare, 2.6 Sunburst (text to image, edit) | `OPENAI_API_KEY` |
 | Google | Nano Banana 2, Pro, 2 Lite (text to image, edit) | `GEMINI_API_KEY` |
