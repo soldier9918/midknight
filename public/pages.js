@@ -20,7 +20,7 @@ MK.pages = (() => {
 
   function home() {
     const on = S.models;
-    const fresh = ['bytedance/seedance-2.5/image-to-video', 'kling/kling-4.0/text-to-video', 'google/gemini-3.1-flash-image/text-to-image', 'openai/gpt-image-2.6-flare/text-to-image', 'alibaba/wan-2.7/image-to-video', 'bfl/flux-2-pro-preview/text-to-image'].map(id => S.byId.get(id)).filter(Boolean);
+    const fresh = ['bytedance/seedance-2.5/image-to-video', 'kling/kling-4.0/text-to-video', 'google/gemini-3.1-flash-image/text-to-image', 'openai/gpt-image-2.6-flare/text-to-image', 'alibaba/wan-3.0-prime/image-to-video', 'bfl/flux-2-pro-preview/text-to-image'].map(id => S.byId.get(id)).filter(Boolean);
     const fams = [...new Map(on.map(m => [line(m), on.filter(x => line(x) === line(m))])).entries()];
     const makers = Object.keys(S.providers).length;
     view().innerHTML = `

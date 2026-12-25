@@ -25,7 +25,8 @@
   const defSeconds = m => S.defaultSeconds[m.provider] || 5;
   function estimate(m, v) {
     const p = m.price;
-    if (p.per === 'second') return p.usd * (Number(v.duration) || defSeconds(m));
+    const k = p.scale?.by[v[p.scale.field]] ?? 1;
+    if (p.per === 'second') return p.usd * k * (Number(v.duration) || defSeconds(m));
     if (p.per === '1k_chars') return Math.max(0.001, p.usd * String(v.text || '').length / 1000);
     return p.usd;
   }
@@ -107,10 +108,11 @@
   function pricingTable(m) {
     const p = m.price;
     let rows;
-    if (p.per === 'second') { const d = DUR(m); const secs = d ? d.options.filter(o => o !== '').map(Number) : [5, 10]; rows = secs.map(s => [`${s} seconds`, p.usd * s]); }
+    if (p.per === 'second' && p.scale) rows = Object.entries(p.scale.by).flatMap(([o, k]) => [5, 10].map(s => [`${esc(o)}, ${s} seconds`, p.usd * k * s]));
+    else if (p.per === 'second') { const d = DUR(m); const secs = d ? d.options.filter(o => o !== '').map(Number) : [5, 10]; rows = secs.map(s => [`${s} seconds`, p.usd * s]); }
     else if (p.per === '1k_chars') rows = [[`500 characters`, p.usd / 2], ['1,000 characters', p.usd], ['5,000 characters', p.usd * 5]];
     else rows = [['Each run', p.usd]];
-    return `<table style="max-width:520px"><thead><tr><th>Output</th><th class="num">Price</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td class="num dawn">${usd(b, 3)}</td></tr>`).join('')}</tbody></table><p class="muted small" style="margin-top:8px">Base rate ${usd(p.usd, 3)} ${unit(p)}.${p.per === 'second' && !DUR(m) ? ` Charged for ${defSeconds(m)} seconds unless the output is longer.` : ''}</p>`;
+    return `<table style="max-width:520px"><thead><tr><th>Output</th><th class="num">Price</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td class="num dawn">${usd(b, 3)}</td></tr>`).join('')}</tbody></table><p class="muted small" style="margin-top:8px">Base rate ${usd(p.usd, 3)} ${unit(p)}${p.scale ? ` at ${esc(Object.keys(p.scale.by).find(o => p.scale.by[o] === 1))}` : ''}.${p.per === 'second' && !DUR(m) ? ` Charged for ${defSeconds(m)} seconds unless the output is longer.` : ''}</p>`;
   }
 
   /* ---------- playground ---------- */

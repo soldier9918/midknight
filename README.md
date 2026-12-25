@@ -1,13 +1,13 @@
 # Midknight
 
-An AI model platform: 60 video, image, speech and 3D models from 8 makers, with user accounts, a credit balance, per-run pricing, API keys and docs.
+An AI model platform: 61 video, image, speech and 3D models from 8 makers, with user accounts, a credit balance, per-run pricing, API keys and docs.
 Every model is called **directly on its maker's own API**. There's no aggregator in between.
 
 | Maker | Models | Env var |
 |---|---|---|
 | ByteDance (BytePlus ModelArk) | Seedance 2.5 / 2.5 Flash / 2.0 / 2.0 Fast / 2.0 Mini / 1.0 Pro / 1.0 Pro Fast (image to video, text to video), Seedream 5.0 Pro / Lite (text to image, edit) | `ARK_API_KEY` |
 | Kling AI | Kling 4.0 / 4.0 Flash (image to video, text to video, reference to video), Kling 4.0 video edit, Kling 3.0 motion control | `KLING_API_KEY` |
-| Alibaba (Model Studio) | Wan 2.7 (image to video, text to video), Wan 2.6 / 2.6 Flash (image to video), Wan 2.6 Image (edit) | `DASHSCOPE_API_KEY` |
+| Alibaba (Model Studio) | Wan 3.0 Prime (image to video), Wan 2.7 (image to video, text to video), Wan 2.6 / 2.6 Flash (image to video), Wan 2.6 Image (edit) | `DASHSCOPE_API_KEY` |
 | MiniMax | Hailuo 2.3 / 2.3 Fast / 02 (image to video, text to video), Speech 2.8 HD / Turbo | `MINIMAX_API_KEY` |
 | OpenAI | GPT Image 2, 2.6 Flare, 2.6 Sunburst (text to image, edit) | `OPENAI_API_KEY` |
 | Google | Nano Banana 2, Pro, 2 Lite (text to image, edit) | `GEMINI_API_KEY` |
@@ -42,7 +42,7 @@ node server.js            # http://localhost:3000
 
 - **BytePlus**: activate each Seedance and Seedream model in the ModelArk console. Seedance 2.x needs a resource pack.
 - **Kling**: create a new-style **API key**. The old access key and secret key pair won't work.
-- **Alibaba**: the key and endpoint must be in the same region. Wan 2.7 may need your workspace endpoint: set `DASHSCOPE_BASE=https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1`.
+- **Alibaba**: the key and endpoint must be in the same region. Wan 3.0 is documented only on your workspace endpoint (Wan 2.7 may need it too): set `DASHSCOPE_BASE=https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1`.
 - **Video inputs** (Kling video edit, motion control): the provider downloads the video from your site, so `PUBLIC_URL` must be set to a public https address. Images are sent inline and work anywhere.
 - **Stripe**: set `STRIPE_SECRET_KEY`. Add a webhook to `/api/stripe/webhook` for `checkout.session.completed` and set `STRIPE_WEBHOOK_SECRET`, so payments are credited even if the buyer closes the tab.
 

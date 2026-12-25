@@ -23,7 +23,7 @@ window.MK = (() => {
   /* ---------- formatting ---------- */
   const usd = (v, d) => { const n = Number(v || 0), s = n.toFixed(d ?? (Math.abs(n) < 0.1 && n !== 0 ? 3 : 2)); return (n < 0 ? '−$' : '$') + s.replace('-', '').replace(/(\.\d\d\d*?)0+$/, '$1'); };
   const unit = p => p.per === 'second' ? 'per second' : p.per === '1k_chars' ? 'per 1,000 characters' : 'per run';
-  const priceText = m => `${usd(m.price.usd)} ${unit(m.price).replace('per ', '/ ').replace('1,000 characters', '1k chars').replace('second', 'sec').replace('run', 'run')}`;
+  const priceText = m => `${m.price.scale ? 'from ' : ''}${usd(m.price.usd * (m.price.scale ? Math.min(...Object.values(m.price.scale.by)) : 1))} ${unit(m.price).replace('per ', '/ ').replace('1,000 characters', '1k chars').replace('second', 'sec').replace('run', 'run')}`;
   const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : new Date(t).toLocaleDateString(); };
   const GROUPS = ['Video', 'Image', 'Audio', '3D'];
   const typesIn = g => [...new Set(S.models.filter(m => m.group === g).map(m => m.type))];
